@@ -1,3 +1,16 @@
+function promptNonEmpty(message, errorMessage) {
+  let value = "";
+  while (!value) {
+    const rawValue = prompt(message);
+    if (rawValue === null || rawValue.trim() === "") {
+      alert(errorMessage);
+      continue;
+    }
+    value = rawValue.trim();
+  }
+  return value;
+}
+
 function createFamily() {
   let membersCount = 0;
 
@@ -21,24 +34,24 @@ function createFamily() {
 
   for (let i = 1; i <= membersCount; i += 1) {
     let role = "";
-    while (!role) {
-      const rawRole = prompt(`Учасник ${i} з ${membersCount}: введіть роль:`);
-      if (rawRole === null) {
-        alert("Роль не може бути порожньою");
+    while (true) {
+      role = promptNonEmpty(
+        `Учасник ${i} з ${membersCount}: введіть роль:`,
+        "Роль не може бути порожньою"
+      );
+
+      if (Object.hasOwn(family, role)) {
+        alert(`Роль "${role}" вже існує. Введіть іншу роль.`);
         continue;
       }
-      role = rawRole.trim();
+
+      break;
     }
 
-    let name = "";
-    while (!name) {
-      const rawName = prompt(`Учасник ${i}(${role}): введіть ім'я:`);
-      if (rawName === null) {
-        alert("Ім'я не може бути порожнім");
-        continue;
-      }
-      name = rawName.trim();
-    }
+    const name = promptNonEmpty(
+      `Учасник ${i}(${role}): введіть ім'я:`,
+      "Ім'я не може бути порожнім"
+    );
 
     family[role] = name;
   }

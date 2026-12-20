@@ -1,15 +1,4 @@
-function createUser({ firstName, lastName, email, password, phone, address }) {
-  return {
-    firstName,
-    lastName,
-    email,
-    password,
-    phone,
-    address,
-  };
-}
-
-const user1 = createUser({
+const user1 = {
   firstName: "test",
   lastName: "test2",
   email: "test@example.com",
@@ -21,16 +10,16 @@ const user1 = createUser({
     house: "10",
     apartment: "5",
   },
-});
+};
 
-const user2 = createUser({
+const user2 = {
   firstName: "Test",
   lastName: "Test2",
   email: "test.test@example.com",
   password: "qwerty",
   phone: "+38000000000",
   address: "м. Київ, вул. Крещатик, буд. 10, кв. 5",
-});
+};
 
 console.log(user1);
 console.log(user2);

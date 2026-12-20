@@ -1,3 +1,7 @@
+function isValidSpeed(kmh) {
+  return typeof kmh === "number" && !Number.isNaN(kmh) && kmh >= 0;
+}
+
 function Car(color, model, brand, engineVolume, capacity, maxSpeed, speed = 0) {
   this.color = color;
   this.model = model;
@@ -6,25 +10,38 @@ function Car(color, model, brand, engineVolume, capacity, maxSpeed, speed = 0) {
   this.capacity = capacity;
   this.maxSpeed = maxSpeed;
   this.speed = speed;
-
-  this.accelerate = function (kmh) {
-    this.speed += kmh;
-    if (this.speed > this.maxSpeed) {
-      this.speed = this.maxSpeed;
-    }
-  };
-
-  this.deaccelerate = function (kmh) {
-    this.speed -= kmh;
-    if (this.speed < 0) {
-      this.speed = 0;
-    }
-  };
-
-  this.stop = function () {
-    this.speed = 0;
-  };
 }
+
+Car.prototype.accelerate = function (kmh) {
+  if (!isValidSpeed(kmh)) {
+    console.warn("Вкажіть коректне невід'ємне число для прискорення");
+    return this.speed;
+  }
+
+  this.speed += kmh;
+  if (this.speed > this.maxSpeed) {
+    this.speed = this.maxSpeed;
+  }
+  return this.speed;
+};
+
+Car.prototype.deaccelerate = function (kmh) {
+  if (!isValidSpeed(kmh)) {
+    console.warn("Вкажіть коректне невід'ємне число для гальмування");
+    return this.speed;
+  }
+
+  this.speed -= kmh;
+  if (this.speed < 0) {
+    this.speed = 0;
+  }
+  return this.speed;
+};
+
+Car.prototype.stop = function () {
+  this.speed = 0;
+  return this.speed;
+};
 
 const car1 = new Car("чорний", "Model 3", "Tesla", 0, 5, 225, 50);
 const car2 = new Car("білий", "Civic", "Honda", 1.5, 5, 200);
